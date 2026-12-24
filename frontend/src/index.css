@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background-color: #121636;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.25) 0%, transparent 40%),
+      radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.18) 0%, transparent 35%),
+      radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+      radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .game-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl font-display font-semibold tracking-wide transition-all duration-150 select-none active:translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-y-0;
+  }
+
+  .game-btn-primary {
+    @apply game-btn bg-indigo-500 hover:bg-indigo-400 text-white shadow-btn-primary active:shadow-none;
+  }
+
+  .game-btn-emerald {
+    @apply game-btn bg-emerald-500 hover:bg-emerald-400 text-white shadow-btn-emerald active:shadow-none;
+  }
+
+  .game-btn-amber {
+    @apply game-btn bg-amber-400 hover:bg-amber-300 text-slate-900 shadow-btn-amber active:shadow-none;
+  }
+
+  .game-btn-pink {
+    @apply game-btn bg-pink-500 hover:bg-pink-400 text-white shadow-btn-pink active:shadow-none;
+  }
+
+  .game-btn-slate {
+    @apply game-btn bg-slate-700 hover:bg-slate-600 text-slate-100 shadow-btn-slate active:shadow-none;
+  }
+
+  .game-card {
+    @apply bg-white/95 text-slate-900 rounded-3xl shadow-game border border-white/60;
+  }
+
+  .game-card-dark {
+    @apply bg-arena-900/90 backdrop-blur-md text-slate-100 rounded-3xl border border-white/10 shadow-xl;
+  }
+
+  .game-input {
+    @apply w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-2.5 text-slate-900 placeholder-slate-400 font-semibold outline-none transition-colors focus:border-indigo-500 focus:bg-white;
+  }
+}
+
+/* Custom sleek scrollbars for chat & player list */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Prevent scroll / selection while finger-drawing on touch devices */
+.canvas-touch-lock {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Subtle pop-in for round overlays & correct guess badges */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Prevent Vite proxy / browser caching weirdness */
+input[type='range'] {
+  accent-color: #6366f1;
+}
