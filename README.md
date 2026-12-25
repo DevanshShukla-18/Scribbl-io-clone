@@ -83,7 +83,7 @@ draw-and-guess/
 │   │   ├── sockets/          # Socket.IO server & event handlers
 │   │   ├── utils/            # codeGenerator, validators
 │   │   └── server.js         # Entrypoint
-│   ├── .env.example
+│   ├── .env
 │   └── package.json
 ├── frontend/
 │   ├── src/
@@ -97,7 +97,7 @@ draw-and-guess/
 │   │   ├── App.jsx
 │   │   ├── index.css
 │   │   └── main.jsx
-│   ├── .env.example
+│   ├── .env
 │   ├── index.html
 │   ├── tailwind.config.js
 │   ├── vite.config.js
@@ -250,23 +250,41 @@ Open `http://localhost:5173` in two or more browser tabs/windows to play locally
 
 ---
 
-## Deployment on Render
 
-This repository includes a `render.yaml` Blueprint for deploying both services on **Render** with full WebSocket support:
+## Deployment
 
-1. Push the project to a GitHub repository.
-2. On [Render](https://render.com), click **New → Blueprint** and select your repo.
-3. Configure environment variables:
-   - **Backend (`draw-and-guess-backend`)**:
-     - `NODE_ENV=production`
-     - `MONGODB_URI=<your MongoDB Atlas connection string>`
-     - `CLIENT_URL=https://<your-frontend-service>.onrender.com`
-   - **Frontend (`draw-and-guess-frontend`)**:
-     - `VITE_API_URL=https://<your-backend-service>.onrender.com`
-     - `VITE_SOCKET_URL=https://<your-backend-service>.onrender.com`
-4. Render automatically builds and deploys both services with HTTPS and WebSocket (`wss://`) support. The frontend SPA rewrite (`/* → /index.html`) ensures `/join/:roomCode` invite links work directly on refresh.
+The application is deployed using **Render for the backend** and **Vercel for the frontend**.
 
-> **Live URL:** Not deployed yet — add your Render URL here after deploying.
+### Backend – Render
+1. Deploy the backend by connecting the GitHub repository to [Render](https://render.com/).
+2. Set the Root Directory to `backend`.
+3. Build Command: `npm install`
+4. Start Command: `npm start`
+5. Configure the required environment variables:
+
+```env
+NODE_ENV=production
+MONGODB_URI=your_mongodb_connection_string
+CLIENT_URL=https://draw-and-guess-three.vercel.app/
+```
+
+### Frontend – Vercel
+1. Import the GitHub repository into [Vercel](https://vercel.com/).
+2. Set the Root Directory to `frontend`.
+3. Build Command: `npm run build`
+4. Output Directory: `dist`
+5. Configure the environment variables:
+
+```env
+VITE_API_URL=https://socket-io-8zjz.onrender.com
+VITE_SOCKET_URL=https://socket-io-8zjz.onrender.com
+```
+
+Both services communicate through REST APIs and Socket.IO for real-time multiplayer gameplay.
+
+### Live Application
+- **Frontend:** https://draw-and-guess-three.vercel.app/
+- **Backend:** https://socket-io-8zjz.onrender.com
 
 ---
 
